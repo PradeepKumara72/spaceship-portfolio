@@ -57,7 +57,7 @@ export default function CredentialsDrawer() {
           <div>
             <h3 className="font-bold text-white text-base leading-tight">{PROFILE_DATA.name}</h3>
             <p className="text-cyan-400 font-mono text-[11px] mt-0.5">{PROFILE_DATA.title}</p>
-            <p className="text-[10px] text-slate-400 font-mono mt-1">STATUS: CHIEF SYSTEMS ARCHITECT</p>
+            <p className="text-[10px] text-slate-400 font-mono mt-1">STATUS: AI INTEGRATION SPECIALIST</p>
           </div>
         </div>
 

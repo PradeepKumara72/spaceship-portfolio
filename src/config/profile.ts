@@ -33,7 +33,7 @@ export interface ProfileData {
 
 export const PROFILE_DATA: ProfileData = {
   name: "Pradeep Kumara",
-  title: "AI Solutions Architect & Generative Media Technologist",
+  title: "AI Integration Specialist & Generative Media Creator",
   subTitle: "Bridging Enterprise Systems, Clean Architecture & Advanced Generative AI",
   bio: "Experienced in Computer System Administration and enterprise software architecture, now pioneering AI-driven workflow automations, video generation engines, and domain-specific business systems using Clean Layered Architecture and SOLID Principles.",
   whatsapp: "+94714846444",
@@ -55,11 +55,6 @@ export const PROFILE_DATA: ProfileData = {
       issuer: "Google",
       status: "Completed",
       fileUrl: "/assets/certificates/google-ai-essentials.pdf",
-    },
-    {
-      title: "Python for Everybody",
-      issuer: "University of Michigan",
-      status: "In Progress",
     },
   ],
   aiArsenal: [
