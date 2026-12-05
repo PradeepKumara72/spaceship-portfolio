@@ -33,10 +33,7 @@ export default function DesktopHUD() {
     openBridgeFeed();
   };
 
-  const whatsappMessage = encodeURIComponent(
-    "Hello Pradeep, I reviewed your AI Architecture & 3D Systems Portfolio and would like to connect."
-  );
-  const whatsappUrl = `https://wa.me/94714846444?text=${whatsappMessage}`;
+  const contactUrl = "https://www.fiverr.com/pradeep_kumara7";
 
   return (
     <div className="hidden md:flex flex-col justify-between min-h-screen p-8 pointer-events-none text-slate-200 fixed inset-0 z-20">
@@ -102,7 +99,7 @@ export default function DesktopHUD() {
       {/* Middle Top Section */}
       <div className="relative flex justify-between items-start mt-4 mb-auto gap-6 py-1">
         
-        {/* Hero Section (Projects view එකේදී සම්පූර්ණයෙන්ම සඟවා කාඩ්පත් වලට බාධා නොකරයි) */}
+        {/* Hero Section */}
         <main
           className={`pointer-events-auto relative z-10 w-full max-w-xl p-5 rounded-lg border bg-slate-950/75 backdrop-blur-md shadow-[0_4px_30px_rgba(0,0,0,0.6)] transition-all duration-500 ${
             isTransmitting
@@ -133,7 +130,7 @@ export default function DesktopHUD() {
           {/* Action Buttons */}
           <div className="flex items-center gap-3">
             <a
-              href={whatsappUrl}
+              href={contactUrl}
               target="_blank"
               rel="noopener noreferrer"
               onClick={() => soundFX.playClick()}
@@ -161,7 +158,7 @@ export default function DesktopHUD() {
           </div>
         </main>
 
-        {/* Floating Return Button when in Projects View (Blinks/Highlights) */}
+        {/* Floating Return Button when in Projects View */}
         {currentView === "projects" && (
           <div className="pointer-events-auto absolute left-2 top-2 z-30 animate-in fade-in duration-300">
             <button
@@ -201,6 +198,8 @@ export default function DesktopHUD() {
               src="/assets/commander-bridge.jpeg"
               alt="Commander Bridge Console"
               fill
+              sizes="320px"
+              loading="eager"
               className="object-cover group-hover:scale-105 transition-transform duration-700"
             />
             <div className="absolute bottom-1.5 right-1.5 px-1.5 py-0.5 bg-black/85 border border-cyan-500/30 rounded text-[9px] font-mono text-cyan-300">

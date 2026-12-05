@@ -2,7 +2,7 @@
 
 import { useState, useMemo, useRef } from "react";
 import * as THREE from "three";
-import { Float, Text } from "@react-three/drei";
+import { Float, Html } from "@react-three/drei";
 import { useFrame } from "@react-three/fiber";
 import { PROJECTS_DATA, Project } from "@/config/projects";
 import { useModalStore } from "@/core/useModalStore";
@@ -17,14 +17,14 @@ function ProjectCard({ project, position }: { project: Project; position: [numbe
     return new THREE.EdgesGeometry(new THREE.PlaneGeometry(2.3, 1.4));
   }, []);
 
-  const handleClick = (e: any) => {
-    e.stopPropagation();
+  const handleClick = (e?: { stopPropagation?: () => void }) => {
+    e?.stopPropagation?.();
     soundFX.playClick();
     openProjectModal(project);
   };
 
-  const handleHoverIn = (e: any) => {
-    e.stopPropagation();
+  const handleHoverIn = (e?: { stopPropagation?: () => void }) => {
+    e?.stopPropagation?.();
     document.body.style.cursor = "pointer";
     setHovered(true);
     soundFX.playHover();
@@ -48,10 +48,10 @@ function ProjectCard({ project, position }: { project: Project; position: [numbe
           <meshPhysicalMaterial
             color={hovered ? "#0369a1" : "#021c38"}
             transparent
-            opacity={0.65}
+            opacity={0.72}
             roughness={0.2}
             metalness={0.1}
-            transmission={0.4}
+            transmission={0.35}
             thickness={0.8}
           />
         </mesh>
@@ -60,51 +60,40 @@ function ProjectCard({ project, position }: { project: Project; position: [numbe
           <lineBasicMaterial color={hovered ? "#00ffff" : "#0ea5e9"} linewidth={2} />
         </lineSegments>
 
-        <Text
-          position={[-0.95, 0.42, 0.05]}
-          fontSize={0.09}
-          color="#38bdf8"
-          outlineWidth={0.005}
-          outlineColor="#021c38"
-          anchorX="left"
+        <Html
+          transform
+          distanceFactor={2.6}
+          position={[0, 0, 0.03]}
+          style={{ pointerEvents: "none" }}
         >
-          {project.category.toUpperCase()}
-        </Text>
+          <div
+            onClick={() => handleClick()}
+            onMouseEnter={() => handleHoverIn()}
+            onMouseLeave={handleHoverOut}
+            style={{ pointerEvents: "auto" }}
+            className="w-[310px] h-[188px] p-4 flex flex-col justify-between select-none cursor-pointer font-mono text-left"
+          >
+            <div>
+              <div className="text-[11px] font-semibold tracking-wider text-sky-400 uppercase mb-1">
+                {project.category}
+              </div>
+              <h3 className="text-[16px] font-bold text-white leading-snug mb-1.5">
+                {project.title}
+              </h3>
+              <p className="text-[11px] text-slate-300 leading-relaxed line-clamp-3">
+                {project.shortDesc}
+              </p>
+            </div>
 
-        <Text
-          position={[-0.95, 0.18, 0.05]}
-          fontSize={0.13}
-          color="#ffffff"
-          outlineWidth={0.006}
-          outlineColor="#021c38"
-          anchorX="left"
-          maxWidth={1.9}
-        >
-          {project.title}
-        </Text>
-
-        <Text
-          position={[-0.95, -0.15, 0.05]}
-          fontSize={0.075}
-          color="#cbd5e1"
-          outlineWidth={0.004}
-          outlineColor="#021c38"
-          anchorX="left"
-          maxWidth={1.9}
-        >
-          {project.shortDesc}
-        </Text>
-
-        <Text
-          position={[-0.95, -0.45, 0.05]}
-          fontSize={0.08}
-          color={hovered ? "#38bdf8" : "#22d3ee"}
-          outlineWidth={0.004}
-          outlineColor="#021c38"
-          anchorX="left"
-        >
-          {hovered ? ">> INITIALIZE DOSSIER (CLICK) <<" : "STATUS: READY"}
-        </Text>
+            <div
+              className={`text-[11px] font-semibold tracking-wide ${
+                hovered ? "text-sky-300" : "text-cyan-400"
+              }`}
+            >
+              {hovered ? ">> INITIALIZE DOSSIER (CLICK) <<" : "STATUS: READY"}
+            </div>
+          </div>
+        </Html>
       </Float>
     </group>
   );
@@ -122,7 +111,6 @@ export default function ProjectsConsole() {
 
   useFrame((_, delta) => {
     if (!groupRef.current) return;
-    // Hero view එකේදී පහළින්ද, Projects view එකේදී නියම Y: -0.45 ස්ථානයටද සුමටව ගමන් කරයි
     const targetY = currentView === "projects" ? -0.45 : -8.5;
     groupRef.current.position.y = THREE.MathUtils.damp(
       groupRef.current.position.y,

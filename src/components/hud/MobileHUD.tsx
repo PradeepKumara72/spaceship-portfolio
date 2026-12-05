@@ -22,10 +22,7 @@ export default function MobileHUD() {
     prevProjectPage();
   };
 
-  const whatsappMessage = encodeURIComponent(
-    "Hello Pradeep, I reviewed your AI Architecture & 3D Systems Portfolio and would like to connect."
-  );
-  const whatsappUrl = `https://wa.me/94714846444?text=${whatsappMessage}`;
+  const contactUrl = "https://www.fiverr.com/pradeep_kumara7";
 
   const currentProjects = PROJECTS_DATA.slice(projectPage * 2, projectPage * 2 + 2);
 
@@ -71,7 +68,7 @@ export default function MobileHUD() {
           </p>
 
           <a
-            href={whatsappUrl}
+            href={contactUrl}
             target="_blank"
             rel="noopener noreferrer"
             onClick={() => soundFX.playClick()}
@@ -102,6 +99,7 @@ export default function MobileHUD() {
               src="/assets/commander-bridge.jpeg"
               alt="Commander Bridge Console"
               fill
+              sizes="(max-width: 768px) 100vw, 320px"
               className="object-cover"
             />
             <div className="absolute bottom-1 right-1 px-1.5 py-0.5 bg-black/80 border border-cyan-500/30 rounded text-[8px] font-mono text-cyan-300">
@@ -176,7 +174,7 @@ export default function MobileHUD() {
 
       </div>
 
-      {/* Mobile Footer (Responsive text alignment) */}
+      {/* Mobile Footer */}
       <footer className="border-t border-cyan-500/20 pt-2 pb-2 flex justify-between items-center font-mono text-[8px] text-slate-400 bg-slate-950/90 backdrop-blur-md -mx-3 -mb-3 px-3 pointer-events-auto w-[calc(100%+1.5rem)] shrink-0">
         <span className="truncate">PORTFOLIO v2.0 // DEEP SPACE</span>
         <span className="shrink-0 ml-2">PILIYANDALA // SRI LANKA</span>
